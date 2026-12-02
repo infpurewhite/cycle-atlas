@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #faf6f1;
+    color: #2d2322;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+  }
+}
+
+/* Custom accessible range slider */
+input[type='range'].cycle-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].cycle-slider:focus-visible {
+  outline: none;
+}
+
+input[type='range'].cycle-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type='range'].cycle-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #2d2322;
+  border: 3px solid #fffdf9;
+  box-shadow: 0 2px 8px rgba(45, 35, 34, 0.28);
+  margin-top: -6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].cycle-slider:hover::-webkit-slider-thumb,
+input[type='range'].cycle-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(217, 95, 105, 0.22), 0 3px 10px rgba(45, 35, 34, 0.32);
+}
+
+input[type='range'].cycle-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type='range'].cycle-slider::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #2d2322;
+  border: 3px solid #fffdf9;
+  box-shadow: 0 2px 8px rgba(45, 35, 34, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Soft scrollbars */
+.editorial-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(155, 138, 135, 0.35);
+  border-radius: 9999px;
+}
+.editorial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 138, 135, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
